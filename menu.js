@@ -1,0 +1,1 @@
+export async function importMenu(url){const endpoint='https://famliybite-menu.famliybite.workers.dev/';const r=await fetch(endpoint+'?url='+encodeURIComponent(url));if(!r.ok)throw Error('Menu service returned '+r.status);const data=await r.json();if(!data.success||!data.items?.length)throw Error(data.message||'No menu items found. Enter items manually.');return data;}
