@@ -15,7 +15,7 @@
         },
         "members": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && root.child('groups').child($g).child('owner').exists() && newData.exists()",
+            ".write": "auth != null && ((auth.uid === $uid && root.child('groups').child($g).child('owner').exists() && newData.exists() && !root.child('groups').child($g).child('removed').child($uid).exists()) || (root.child('groups').child($g).child('owner').val() === auth.uid && $uid !== auth.uid && !newData.exists() && root.child('groups').child($g).child('removed').child($uid).exists()))",
             ".validate": "newData.isString() && newData.val().length <= 100"
           }
         },
@@ -53,6 +53,12 @@
           "$id": {
             ".write": "auth != null && root.child('groups').child($g).child('members').child(auth.uid).exists()",
             ".validate": "newData.hasChildren(['person','meal','notes','restaurant']) && newData.child('person').isString() && newData.child('meal').isString() && newData.child('notes').isString() && newData.child('restaurant').isString()"
+          }
+        },
+        "removed": {
+          "$uid": {
+            ".write": "auth != null && root.child('groups').child($g).child('owner').val() === auth.uid && $uid !== auth.uid",
+            ".validate": "newData.val() === true"
           }
         }
       }
