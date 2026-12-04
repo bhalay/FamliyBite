@@ -60,7 +60,18 @@
             ".write": "auth != null && root.child('groups').child($g).child('owner').val() === auth.uid && $uid !== auth.uid",
             ".validate": "newData.val() === true"
           }
+        },
+        "inviteCode": {
+          ".write": "auth != null && root.child('groups').child($g).child('owner').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,16}$/) && root.child('invites').child(newData.val()).val() === $g"
         }
+      }
+    },
+    "invites": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && $code.matches(/^[A-Z0-9]{4,16}$/) && ((!data.exists() && newData.isString() && root.child('groups').child(newData.val()).child('owner').val() === auth.uid) || (!newData.exists() && data.isString() && root.child('groups').child(data.val()).child('owner').val() === auth.uid))",
+        ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
       }
     }
   }
